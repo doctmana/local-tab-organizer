@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "本地标签整理",
+  "version": "0.1.0",
+  "minimum_chrome_version": "127",
+  "description": "按需、本地优先的标签页分类与原生分组工具。",
+  "permissions": ["tabs", "tabGroups", "storage"],
+  "action": {"default_popup": "popup.html", "default_title": "整理当前窗口"},
+  "background": {"service_worker": "src/background.js", "type": "module"},
+  "commands": {
+    "_execute_action": {"suggested_key": {"default": "Alt+Shift+T", "mac": "Alt+Shift+T"}, "description": "打开整理面板"},
+    "classify": {"suggested_key": {"default": "Alt+Shift+G", "mac": "Alt+Shift+G"}, "description": "预览自动分类"}
+  }
+}

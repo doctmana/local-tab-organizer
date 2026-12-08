@@ -1,0 +1,19 @@
+{
+  "name": "local-tab-organizer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "package": "node scripts/package.mjs"
+  },
+  "version": "0.1.0",
+  "description": "On-device Chrome tab grouping with review before apply.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doctmana/local-tab-organizer.git"
+  }
+}

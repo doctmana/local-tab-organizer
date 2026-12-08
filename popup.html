@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本地标签整理</title><link rel="stylesheet" href="popup.css"></head>
+<body><header><div><span class="eyebrow">当前窗口 · 本地处理</span><h1>把标签页理清楚。</h1></div><div class="header-actions"><select id="language" aria-label="Language"><option value="zh">中文</option><option value="en">English</option></select><button id="refresh">刷新</button></div></header>
+<nav><select id="classifyMode" aria-label="自动分类方式"><option value="domain">按域名 / 品牌（默认）</option><option value="content">按内容主题</option></select><button id="auto" class="primary">自动分类 <kbd>A</kbd></button><button id="manual">手动分类 <kbd>M</kbd></button><button id="undo">撤销最近整理</button></nav>
+<p id="modeHint">同网站归为一组；已知品牌显示品牌名，其余显示域名。个人网站可添加域名规则，命名为“个人”或站主姓名。</p><p id="status" role="status" aria-live="polite">正在读取标签页…</p>
+<label class="search">搜索当前标签页<input id="search" type="search" placeholder="标题、网址、域名或分组"></label>
+<section class="batch"><label><input id="all" type="checkbox">全选搜索结果</label><span id="count"></span><select id="destination" aria-label="批量目标分类"></select><input id="newGroup" placeholder="新分组名称" aria-label="新分组名称"><select id="color" aria-label="分组颜色"></select><button id="assign">调整选中项</button></section>
+<div class="workspace"><aside id="preview" aria-label="分组颜色和内容预览"></aside><main id="list"></main></div>
+<div class="habit"><label><input type="checkbox" id="remember">记住本次分类习惯（域名 → 分组和颜色）</label><p>仅在确认应用后保存；下次优先沿用，可在规则中删除。不会记录搜索、浏览频率或网页正文。</p></div><footer><span>仅预览；确认后才移动网页。</span><button id="apply" class="primary">确认应用 <kbd>↵</kbd></button></footer>
+<details><summary>现有分组与锁定</summary><div id="groups"></div><button id="unlockAll">解除当前窗口全部锁定</button></details>
+<details><summary>自定义分类规则</summary><p>域名模式使用域名和项目规则：例如将某人的域名归入“个人”或站主姓名，将品牌域名归入品牌名称；项目关键词可将不同域名的同项目网页归在一起。内容模式使用全部规则，按列表顺序优先匹配。</p><form id="ruleForm"><select id="ruleType" aria-label="规则类型"><option value="domain">域名（含子域名）</option><option value="url">网址包含</option><option value="title">标题包含</option><option value="project">项目关键词</option><option value="regex">网址正则表达式</option></select><input id="pattern" placeholder="匹配内容" required><input id="ruleGroup" placeholder="目标分类" required><button>保存规则</button></form><div id="rules"></div></details>
+<details><summary>隐私与快捷键</summary><p>不读取正文、不发出外部网络请求、不持续监控。智能分类尚未接入。固定标签页和非网页标签页跳过；待分类项保留原状。</p><p>在 Chrome 扩展快捷键页面（chrome://extensions/shortcuts）自定义快捷键。面板内 A 自动分类、M 手动分类、Enter 确认、Esc 关闭；输入时不触发字母快捷键。</p><button id="clear">删除本地规则、锁定和撤销记录</button></details>
+<script type="module" src="src/popup.js"></script></body></html>

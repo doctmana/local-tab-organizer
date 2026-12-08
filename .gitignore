@@ -1,0 +1,63 @@
+# Dependencies and generated output. Keep dependency lockfiles tracked.
+node_modules/
+dist/
+build/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Local environment and credentials. Track sanitized examples only.
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crx
+.npmrc
+.netrc
+
+# Browser profiles, sessions and exported user data
+playwright-report/
+test-results/
+playwright/.cache/
+.browser-profile/
+browser-profile/
+chrome-profile/
+user-data-dir/
+.local/
+exports/
+backups/
+
+# Local agent/editor settings
+.codex/
+.agents/
+.aws/
+.vscode/
+.idea/
+
+# Internal planning and social drafts (public demo images live in docs/images)
+/docs/PRD-v1.0.md
+/share/
+
+# Temporary files and logs
+*.log
+npm-debug.log*
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.tmp/
+tmp/
+.cache/
+
+# macOS / Windows metadata
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+Thumbs.db
+Desktop.ini
